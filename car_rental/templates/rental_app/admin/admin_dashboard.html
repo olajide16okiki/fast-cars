@@ -1,0 +1,124 @@
+
+{% block content %}
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #fff;
+        color: #111;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 3rem;
+        animation: fadeInDown 1s ease;
+    }
+
+    div {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: #f7f7f7;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        animation: fadeInUp 1s ease;
+    }
+
+    h3 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: #111;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    li {
+        background-color: #fff;
+        margin-bottom: 15px;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    li:hover {
+        transform: translateX(5px);
+    }
+
+    a {
+        text-decoration: none;
+        color: #111;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    a:hover {
+        color: #555;
+    }
+
+    button {
+        background-color: #111;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #333;
+        transform: scale(1.05);
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<h1>Welcome, Admin!</h1>
+
+<div>
+    <h3>Dashboard Overview</h3>
+    <ul>
+        <li><strong>Total Users:</strong> {{ total_users }}</li>
+        <li><strong>Total Cars:</strong> {{ total_cars }}</li>
+        <li><strong>Total Bookings:</strong> {{ total_bookings }}</li>
+        <li><strong>Total Testimonials:</strong> {{ total_testimonials }}</li>
+    </ul>
+</div>
+
+<div>
+    <h3>Management Links</h3>
+    <ul>
+        <li><a href="{% url 'car_list' %}">Manage Cars</a></li>
+        <li><a href="{% url 'manage_bookings' %}">Manage Bookings</a></li>
+        <li><a href="{% url 'manage_testimonials' %}">Manage Testimonials</a></li>
+        <li><a href="{% url 'manage_users' %}">Manage Users</a></li>
+        <li><a href="{% url 'manage_queries' %}">Manage Queries</a></li>
+        <li><a href="{% url 'manage_subscribers'%}">Manage Subscribers</a></li>
+        <li><a href="{%url 'admin_password_change'%}">Change Password</a></li>
+        <li><a href="{%url 'update_contact_info' %}">Update Contact Info</a></li>
+        <li>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </li>
+    </ul>
+</div>
+
+{% endblock %}

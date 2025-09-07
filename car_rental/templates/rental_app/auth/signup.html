@@ -1,0 +1,236 @@
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background: linear-gradient(135deg, #f8f8f8 0%, #e0e0e0 100%);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #222;
+    }
+
+    .signup-container {
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 440px;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.4rem;
+        font-weight: 600;
+        color: #111;
+    }
+
+    form p {
+        margin-bottom: 18px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 500;
+        color: #333;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"] {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus {
+        border-color: #111;
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
+        outline: none;
+    }
+
+    .helptext {
+        display: none;
+    }
+
+    .tooltip-icon {
+        display: inline-block;
+        background-color: #007bff;
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        text-align: center;
+        line-height: 18px;
+        font-size: 12px;
+        margin-left: 6px;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .tooltip-icon:hover::after {
+        content: "Password must be at least 8 characters long and contain a mix of letters, numbers, and symbols.";
+        position: absolute;
+        left: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #222;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        white-space: nowrap;
+        z-index: 100;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .errorlist {
+        color: #dc3545;
+        font-size: 0.8rem;
+        margin-top: 4px;
+        margin-bottom: 6px;
+        list-style-type: disc;
+        padding-left: 15px;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+        background-color: #111;
+        color: #fff;
+        padding: 14px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button[type="submit"]:hover {
+        background-color: #333;
+        transform: translateY(-2px);
+    }
+
+    .login-prompt {
+        text-align: center;
+        margin-top: 25px;
+        color: #444;
+    }
+
+    .login-prompt a {
+        color: #007bff;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .login-prompt a:hover {
+        text-decoration: underline;
+    }
+
+    .back-arrow {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #007bff;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+    }
+
+    .back-arrow:hover {
+        color: #0056b3;
+        text-decoration: underline;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="signup-container">
+    <a href="{% url 'guest_home' %}" class="back-arrow">&larr; Back</a>
+    <h2>Sign Up</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+                {{ form.username.errors }}
+            {% endif %}
+        </p>
+
+        <p>
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                {{ form.email.errors }}
+            {% endif %}
+        </p>
+        
+        <p>
+            <label for="{{ form.password1.id_for_label }}">
+                Password
+                <span class="tooltip-icon">?</span>
+            </label>
+            {{ form.password1 }}
+            {% if form.password1.errors %}
+                {{ form.password1.errors }}
+            {% endif %}
+        </p> 
+
+        <p>
+            <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+                {{ form.password2.errors }}
+            {% endif %}
+        </p> 
+
+        <button type="submit">Register</button>
+    </form>
+    <p class="login-prompt">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+</div>
+<script>
+    const togglePassword1 = document.getElementById('togglePassword1');
+    const passwordInput1 = document.getElementById('{{ form.password1.id_for_label }}');
+
+    togglePassword1.addEventListener('click', function () {
+        const type = passwordInput1.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput1.setAttribute('type', type);
+        this.innerHTML = type === 'password'
+            ? '<i class="fa fa-eye"></i>'
+            : '<i class="fa fa-eye-slash"></i>';
+    });
+
+    const togglePassword2 = document.getElementById('togglePassword2');
+    const passwordInput2 = document.getElementById('{{ form.password2.id_for_label }}');
+
+    togglePassword2.addEventListener('click', function () {
+        const type = passwordInput2.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput2.setAttribute('type', type);
+        this.innerHTML = type === 'password'
+            ? '<i class="fa fa-eye"></i>'
+            : '<i class="fa fa-eye-slash"></i>';
+    });
+</script>
+{% endblock %}

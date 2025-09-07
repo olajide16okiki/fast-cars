@@ -1,0 +1,190 @@
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background: linear-gradient(135deg, #f8f8f8 0%, #e0e0e0 100%);
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #222;
+    }
+
+    .login-container {
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 420px;
+        animation: fadeInUp 0.8s ease;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.4rem;
+        font-weight: 600;
+        color: #111;
+    }
+
+    form p {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #333;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus {
+        border-color: #111;
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
+        outline: none;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+        background-color: #111;
+        color: #fff;
+        padding: 14px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button[type="submit"]:hover {
+        background-color: #333;
+        transform: translateY(-2px);
+    }
+
+    .signup-prompt {
+        text-align: center;
+        margin-top: 25px;
+        color: #444;
+    }
+
+    .signup-prompt a {
+        color: #007bff;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .signup-prompt a:hover {
+        text-decoration: underline;
+    }
+
+    .back-arrow {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #007bff;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+    }
+
+    .back-arrow:hover {
+        color: #0056b3;
+        text-decoration: underline;
+    }
+    .password-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .password-wrapper input {
+        width: 100%;
+        padding-right: 30px; 
+    }
+
+    #togglePassword {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #888;
+        z-index: 10;
+    }
+
+    #togglePassword:hover {
+        color: #000;
+    }
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="login-container">
+    <a href="{% url 'guest_home' %}" class="back-arrow">&larr; Back</a>
+    <h2>Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                {{ form.email.errors }}
+            {% endif %}
+        </p>
+        <p>
+            <label for="{{ form.password.id_for_label }}">Password</label>
+
+            <div class="password-wrapper">
+                {{ form.password }}
+                <span id="togglePassword" style="cursor: pointer;">
+                    <i class="fa fa-eye"></i>
+                </span>
+            </div>
+
+            {% if form.password.errors %}
+                {{ form.password.errors }}
+            {% endif %}
+        </p>
+        <button type="submit">Login</button>
+    </form>
+    <p class="signup-prompt">Don't have an account? <a href="{% url 'signup' %}">Sign up</a></p>
+</div>
+<script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('{{ form.password.id_for_label }}');
+
+    togglePassword.addEventListener('click', function () {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+
+        this.innerHTML = type === 'password'
+            ? '<i class="fa fa-eye"></i>'
+            : '<i class="fa fa-eye-slash"></i>';
+    });
+</script>
+{% endblock %}

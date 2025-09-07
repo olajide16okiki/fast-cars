@@ -1,0 +1,95 @@
+{% block content %}
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .testimonial-container {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        animation: fadeInUp 0.7s ease;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        color: #111;
+        text-decoration: none;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .back-link:hover {
+        color: #444;
+    }
+
+    .back-link::before {
+        content: '←';
+        margin-right: 8px;
+        font-size: 1.2rem;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2rem;
+        color: #222;
+    }
+
+    .testimonial-card {
+        background: #f9f9f9;
+        border-left: 6px solid #111;
+        border-radius: 10px;
+        padding: 15px 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .testimonial-card h4 {
+        margin: 0 0 5px;
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    .testimonial-card p {
+        margin: 0;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .testimonial-card small {
+        display: block;
+        margin-top: 10px;
+        color: #999;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="testimonial-container">
+    <a href="javascript:history.back()" class="back-link">Back</a>
+    <h2>What Our Users Say</h2>
+
+    {% if testimonials %}
+        {% for t in testimonials %}
+            <div class="testimonial-card">
+                <h4>{{ t.user.get_full_name|default:t.user.username }}</h4>
+                <p>{{ t.message }}</p>
+                <small>Posted on {{ t.created_at|date:"F j, Y" }}</small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center;">No testimonials yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

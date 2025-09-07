@@ -1,0 +1,119 @@
+{% block content %}
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #fff;
+        color: #111;
+        margin: 0;
+        padding: 0;
+    }
+
+    .back-arrow {
+        margin: 20px;
+        display: inline-block;
+        font-size: 1.2rem;
+        text-decoration: none;
+        color: #111;
+        animation: fadeInLeft 0.8s ease;
+    }
+
+    .back-arrow:hover {
+        text-decoration: underline;
+        color: #333;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 2.5rem;
+        animation: fadeInDown 1s ease;
+    }
+
+    .table-container {
+        max-width: 1100px;
+        margin: 40px auto;
+        overflow-x: auto;
+        animation: fadeInUp 1s ease;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+        padding: 16px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #111;
+        color: #fff;
+        font-size: 1rem;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    tr:hover {
+        background-color: #eee;
+        transition: background-color 0.3s ease;
+    }
+
+    a {
+        color: #111;
+        text-decoration: none;
+        font-weight: bold;
+        margin-right: 10px;
+        transition: color 0.3s ease;
+    }
+
+    a:hover {
+        color: #444;
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInLeft {
+        from { opacity: 0; transform: translateX(-20px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+</style>
+
+<a href="{% url 'admin_dashboard' %}" class="back-arrow">&larr; Back to Dashboard</a>
+
+<h2>Manage Queries</h2>
+
+<div class="table-container">
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>Date</th>
+        </tr>
+        {% for query in queries %}
+        <tr>
+            <td>{{ query.name }}</td>
+            <td>{{ query.email }}</td>
+            <td>{{ query.message }}</td>
+            <td>{{ query.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

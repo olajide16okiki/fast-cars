@@ -1,0 +1,109 @@
+
+{% block content %}
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #fff;
+        color: #111;
+        margin: 0;
+        padding: 0;
+    }
+
+    .back-arrow {
+        margin: 20px;
+        display: inline-block;
+        font-size: 1.2rem;
+        text-decoration: none;
+        color: #111;
+        animation: fadeInLeft 0.8s ease;
+    }
+
+    .back-arrow:hover {
+        text-decoration: underline;
+        color: #333;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 2.5rem;
+        animation: fadeInDown 1s ease;
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        animation: fadeInUp 1s ease;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        width: 100%;
+        transition: border 0.3s ease;
+        background-color: #fff;
+        color: #111;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #111;
+        outline: none;
+    }
+
+    button[type="submit"] {
+        background-color: #111;
+        color: #fff;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    button[type="submit"]:hover {
+        background-color: #333;
+        transform: scale(1.05);
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+<a href="{% url 'car_list' %}" class="back-arrow">&larr; Back to Manage Cars</a>
+
+<h2>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Car</h2>
+
+<div class="form-container">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Save</button>
+    </form>
+</div>
+
+{% endblock %}

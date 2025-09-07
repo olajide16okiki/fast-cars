@@ -1,0 +1,228 @@
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    body {
+        font-family: 'Poppins', 'Montserrat', sans-serif;
+        background-color: #fff;
+        color: #111;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    header {
+        background-color: #111;
+        color: #fff;
+        padding: 30px 20px;
+        text-align: center;
+        animation: slideDown 1s ease;
+    }
+
+    header h1 {
+        font-size: 3rem;
+        margin: 0;
+    }
+
+    .content-wrapper {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+        animation: fadeIn 1s ease;
+        flex: 1;
+    }
+
+    .intro {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .intro p {
+        font-size: 1.2rem;
+    }
+
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        background-color: #111;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+        background-color: #333;
+    }
+
+    .car-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .car-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    animation: fadeInUp 1s ease;
+    background-color: #fefefe;
+    height: 100%;
+}
+
+    .car-card:hover {
+        transform: translateY(-5px); /* fixed the hover direction */
+    }
+
+    .car-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .car-info {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .car-info h3 {
+        margin: 0 0 10px;
+        font-size: 1.5rem;
+    }
+
+    .car-info p {
+        margin-bottom: 10px;
+        color: #444;
+    }
+
+    .car-info a {
+        margin-top: auto;
+        display: inline-block;
+        color: #111;
+        font-weight: bold;
+        text-decoration: none;
+        border: 1px solid #111;
+        padding: 6px 12px;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+        width: fit-content;
+        align-self: flex-start;
+    }
+
+    .car-info a:hover {
+        background-color: #111;
+        color: #fff;
+    }
+
+    footer {
+        background-color: #e0e0e0;
+        color: #222;
+        padding: 30px 20px;
+        text-align: center;
+        margin-top: 40px;
+        animation: fadeIn 1s ease;
+    }
+
+    .social-icons {
+        margin-bottom: 12px;
+    }
+
+    .social-icons a {
+        margin: 0 10px;
+        font-size: 1.4rem;
+        color: #444;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+        color: #673ab7;
+    }
+
+    .footer-handle {
+        font-size: 0.95rem;
+        color: #555;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+        from { transform: translateY(-30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<header>
+    <h1>Welcome to Fast Cars</h1>
+</header>
+
+<div class="content-wrapper">
+    <div class="intro">
+        <p>Find the ride that fits your vibe. Let’s get you rolling.</p>
+    </div>
+
+    <div class="nav-links">
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Register</a>
+        <a href="{% url 'how_it_works' %}">How it Works</a>
+        <a href="{% url 'contact' %}">Contact Us</a>
+    </div>
+
+    <div class="car-list">
+        {% for car in cars %}
+        <div class="car-card">
+            {% if car.image %}
+            <img src="{{ car.image.url }}" alt="{{ car.name }}">
+            {% else %}
+            <img src="https://via.placeholder.com/300x180?text=No+Image" alt="No image">
+            {% endif %}
+            <div class="car-info">
+                <h3>{{car.brand}} {{ car.name }}</h3>
+                <p>{{ car.description|truncatechars:100 }}</p>
+                <p>Price per day: ${{ car.price_per_day }}</p>
+                <a href="{% url 'login' %}">Login to Book</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No cars available right now.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<footer>
+    <div class="social-icons">
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    <div class="footer-handle">© 2025 Fast Cars. All rights reserved</div>
+</footer>
+{% endblock %}

@@ -1,0 +1,253 @@
+{% block content %}
+{% load static%}
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: 40px auto;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(8px);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        position: relative;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .back-link {
+        position: absolute;
+        top: -30px;
+        left: 0;
+        display: inline-flex;
+        align-items: center;
+        color: #222;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+        color: #555;
+    }
+
+    .back-link::before {
+        content: '←';
+        margin-right: 8px;
+        font-size: 1.2rem;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #222;
+    }
+
+    .profile-info {
+        text-align: center;
+        margin-bottom: 20px;
+        padding: 20px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .profile-info img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        margin-bottom: 10px;
+    }
+
+    .profile-info p {
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    .toggle-btn {
+        display: inline-block;
+        background-color: #111;
+        color: white;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 10px;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+    }
+
+    .toggle-btn:hover {
+        background-color: #444;
+    }
+
+    .form-section {
+        display: none;
+        margin-top: 20px;
+        animation: fadeInUp 0.3s ease;
+    }
+
+    form label {
+        font-weight: 500;
+        margin-top: 10px;
+        display: block;
+    }
+
+    form input,
+    form select,
+    form textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0 15px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        background-color: rgba(255, 255, 255, 0.9);
+    }
+
+    form button[type="submit"] {
+        width: 100%;
+        background-color: #111;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    form button[type="submit"]:hover {
+        background-color: #333;
+    }
+
+    #passwordForm ul {
+        display: none;
+    }
+
+    .preview-img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        margin: 10px auto;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    #id_profile_picture {
+        display: block;
+        margin: 0 auto 15px;
+        text-align: center;
+    }
+
+    #id_profile_picture::-webkit-file-upload-button {
+        background: #111;
+        color: #fff;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    #id_profile_picture::-webkit-file-upload-button:hover {
+        background: #333;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="container">
+    <a href="javascript:history.back()" class="back-link">Back</a>
+
+    <h2>Hello, {{ user.username }}!</h2>
+
+    <div class="profile-info">
+        {% if profile.profile_picture %}
+            <img id="currentPic" src="{{ profile.profile_picture.url }}" alt="Profile Picture">
+        {% else %}
+            <img id="currentPic" src="{% static 'profile_picture/user_icon.png'%}" alt="No Profile Picture">
+        {% endif %}
+        <p><strong>Email:</strong> {{ user.email }}</p>
+    </div>
+
+    <div style="text-align:center;">
+        <button class="toggle-btn" onclick="toggleSection('profileForm')">Edit Profile</button>
+        <button class="toggle-btn" onclick="toggleSection('passwordForm')">Change Password</button>
+    </div>
+
+    <div id="profileForm" class="form-section">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <label for="id_profile_picture">Upload New Profile Picture</label>
+            {{ profile_form.profile_picture }}
+            <img id="previewPic" class="preview-img" style="display:none;">
+
+            {{ profile_form.non_field_errors }}
+            {{ user_form.non_field_errors }}
+
+            {% for field in user_form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            {% endfor %}
+
+            <button type="submit" name="update_profile">Save Changes</button>
+        </form>
+    </div>
+
+    <div id="passwordForm" class="form-section">
+        <form method="POST">
+            {% csrf_token %}
+            {{ password_form.non_field_errors }}
+            {% for field in password_form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            {% endfor %}
+            <button type="submit" name="change_password">Update Password</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        section.style.display = section.style.display === 'block' ? 'none' : 'block';
+    }
+
+    const picInput = document.getElementById('id_profile_picture');
+    const previewImg = document.getElementById('previewPic');
+
+    if (picInput) {
+        picInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                previewImg.style.display = 'block';
+                previewImg.src = URL.createObjectURL(file);
+            }
+        });
+    }
+</script>
+{% endblock %}

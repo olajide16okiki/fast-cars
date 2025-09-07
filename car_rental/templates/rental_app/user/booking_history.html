@@ -1,0 +1,169 @@
+{% block content %}
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .history-container {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        animation: fadeInUp 0.7s ease;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        color: #111;
+        text-decoration: none;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .back-link:hover {
+        color: #444;
+    }
+
+    .back-link::before {
+        content: '←';
+        margin-right: 8px;
+        font-size: 1.2rem;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2rem;
+        color: #222;
+    }
+
+    .booking-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #fafafa;
+        border-left: 6px solid #111;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .booking-card img {
+        width: 120px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-right: 20px;
+    }
+
+    .booking-info {
+        flex: 1;
+    }
+
+    .booking-info h4 {
+        margin: 0 0 5px;
+        font-size: 1.2rem;
+        color: #111;
+    }
+
+    .booking-info p {
+        margin: 3px 0;
+        color: #444;
+    }
+
+    .cancel-btn {
+        background-color: #dc3545;
+        color: #fff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .cancel-btn:hover {
+        background-color: #bb2d3b;
+    }
+
+    #toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.toast {
+        background-color: #111;
+        color: #fff;
+        padding: 12px 18px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        animation: slideIn 0.5s forwards, fadeOut 0.5s 3s forwards;
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(100%); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeOut {
+        to { opacity: 0; transform: translateY(-20px); }
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% if messages %}
+  <div id="toast-container">
+    {% for message in messages %}
+      <div class="toast">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+<div class="history-container">
+    <a href="javascript:history.back()" class="back-link">Back</a>
+    <h2>Your Booking History</h2>
+
+    {% if bookings %}
+        {% for booking in bookings %}
+            <div class="booking-card">
+                <img src="{{ booking.car.image.url }}" alt="{{ booking.car.name }}">
+                <div class="booking-info">
+                    <h4>{{ booking.car.brand }} {{ booking.car.name }}</h4>
+                    <p><strong>From:</strong> {{ booking.start_date }}</p>
+                    <p><strong>To:</strong> {{ booking.end_date }}</p>
+                    <p><strong>Total:</strong> ${{ booking.total_cost }}</p>
+                </div>
+                <form method="post" action="{% url 'cancel_booking' booking.id %}" onsubmit="return confirmCancel(event)">
+                    {% csrf_token %}
+                    <button type="submit" class="cancel-btn">Cancel</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center;">No bookings yet.</p>
+    {% endif %}
+</div>
+
+<script>
+    function confirmCancel(event) {
+        if (!confirm("Are you sure you want to cancel this booking?")) {
+            event.preventDefault();
+            return false;
+        }
+        return true;
+    }
+</script>
+{% endblock %}

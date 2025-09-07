@@ -1,0 +1,173 @@
+{% block content %}
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .testimonial-form-container {
+        max-width: 700px;
+        margin: 60px auto;
+        padding: 30px;
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+        position: relative;
+        animation: fadeInUp 0.7s ease;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        color: #111;
+        text-decoration: none;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .back-link:hover {
+        color: #444;
+    }
+
+    .back-link::before {
+        content: '←';
+        margin-right: 8px;
+        font-size: 1.2rem;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2rem;
+        color: #222;
+    }
+
+    form label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        margin-bottom: 20px;
+        resize: vertical;
+    }
+
+    .star-rating {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .star-rating input {
+        display: none;
+    }
+
+    .star-rating label {
+        font-size: 1.8rem;
+        color: #ccc;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    .star-rating input:checked ~ label,
+    .star-rating label:hover,
+    .star-rating label:hover ~ label {
+        color: gold;
+    }
+
+    button {
+        width: 100%;
+        background-color: #111;
+        color: #fff;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #333;
+    }
+
+    .preview-box {
+        background: #f9f9f9;
+        border-left: 6px solid #111;
+        padding: 15px 20px;
+        margin-top: 25px;
+        border-radius: 10px;
+    }
+
+    .toast {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #111;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        z-index: 9999;
+    }
+
+    .toast.show {
+        opacity: 1;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="testimonial-form-container">
+    <a href="javascript:history.back()" class="back-link">Back</a>
+    <h2>Share Your Experience</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <label for="id_message">Your Testimonial</label>
+        {{ form.message }}
+
+        <div class="star-rating">
+            {% for i in "54321" %}
+                <input type="radio" name="rating" id="star{{ i }}" value="{{ i }}">
+                <label for="star{{ i }}">★</label>
+            {% endfor %}
+        </div>
+
+        <button type="submit">Submit Testimonial</button>
+    </form>
+
+    {% if user_testimonial %}
+        <div class="preview-box">
+            <h4>You've already submitted a testimonial:</h4>
+            <p>{{ user_testimonial.message }}</p>
+            <small>Rating: {{ user_testimonial.rating }} / 5</small>
+        </div>
+    {% endif %}
+</div>
+
+<div id="toast" class="toast">Testimonial submitted! Awaiting approval.</div>
+
+<script>
+    {% if messages %}
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 4000);
+    {% endif %}
+</script>
+{% endblock %}

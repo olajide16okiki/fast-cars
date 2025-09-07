@@ -1,0 +1,261 @@
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    :root {
+        --dark: #111;
+        --light: #fff;
+        --grey: #f2f2f2;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--light);
+        color: var(--dark);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    header {
+        background-color: var(--dark);
+        color: var(--light);
+        padding: 20px;
+        text-align: center;
+        position: relative;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+    }
+
+    .hamburger {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.6rem;
+        cursor: pointer;
+        color: var(--light);
+        z-index: 1100;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -250px;
+        width: 250px;
+        height: 100%;
+        background-color: var(--dark);
+        color: var(--light);
+        padding-top: 80px;
+        transition: left 0.3s ease;
+        z-index: 1000;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .sidebar a,
+    .sidebar form button {
+        display: block;
+        padding: 15px 25px;
+        text-decoration: none;
+        color: var(--light);
+        font-weight: 500;
+        background: none;
+        border: none;
+        text-align: left;
+        width: 100%;
+        cursor: pointer;
+        transition: background 0.3s;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .sidebar a:hover,
+    .sidebar form button:hover {
+        background-color: #333;
+    }
+
+    .content {
+        width: 100%;
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 40px;
+        flex: 1;
+    }
+
+    .car-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        width: 100%;
+    }
+
+    .car-card {
+        background-color: var(--grey);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+        animation: fadeInUp 0.7s ease;
+        width: 100%;
+    }
+
+    .car-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .car-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+    }
+
+    .car-card .info {
+        padding: 16px;
+    }
+
+    .car-card h3 {
+        margin: 0 0 10px;
+    }
+
+    .car-card p {
+        margin: 0 0 10px;
+        color: #444;
+    }
+
+    .car-card a {
+        display: inline-block;
+        padding: 8px 14px;
+        border: 1px solid var(--dark);
+        color: var(--dark);
+        text-decoration: none;
+        font-weight: 500;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+
+    .car-card a:hover {
+        background-color: var(--dark);
+        color: var(--light);
+    }
+
+    footer {
+        background-color: #e0e0e0;
+        color: #222;
+        padding: 30px 20px;
+        text-align: center;
+        margin-top: 40px;
+        animation: fadeIn 1s ease;
+    }
+
+    .social-icons {
+        margin-bottom: 12px;
+    }
+
+    .social-icons a {
+        margin: 0 10px;
+        font-size: 1.4rem;
+        color: #444;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .social-icons a:hover {
+        color: #673ab7;
+    }
+
+    .footer-handle {
+        font-size: 0.95rem;
+        color: #555;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        .hamburger {
+            font-size: 1.4rem;
+        }
+
+        .car-grid {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .car-card {
+            max-width: 100%;
+        }
+    }
+</style>
+
+<header>
+    <div class="hamburger" onclick="toggleSidebar()">
+        <i class="fas fa-bars" id="sidebarToggleIcon"></i>
+    </div>
+    <h1>Fast Cars</h1>
+</header>
+
+<div class="sidebar" id="sidebar">
+    <a href="{%url 'profile'%}">Profile</a>
+    <a href="{% url 'booking_history'%}">Booking History</a>
+    <a href="{% url 'add_testimonial'%}">Add Testimonials</a>
+    <a href="{% url 'view_testimonials'%}">View Testimonials</a>
+    <a href="{% url 'contact'%}">Contact Us</a>
+    <a href="{% url 'submit_query'%}">Ask a Question</a>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</div>
+
+<div class="content">
+    <h2 style="text-align:center;">Available Cars</h2>
+    <div class="car-grid">
+        {% for car in cars %}
+        <div class="car-card">
+            <img src="{{ car.image.url }}" alt="{{ car.name }}">
+            <div class="info">
+                <h3>{{ car.brand }} {{ car.name }}</h3>
+                <p>${{ car.price_per_day }} per day</p>
+                <a href="{% url 'car_detail' car.id %}">View Details</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No cars available right now.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<footer>
+    <div class="social-icons">
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    </div>
+    <div class="footer-handle">© 2025 Fast Cars. All rights reserved</div>
+</footer>
+
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const icon = document.getElementById("sidebarToggleIcon");
+
+    function toggleSidebar() {
+        sidebar.classList.toggle("show");
+        icon.classList.toggle("fa-bars");
+        icon.classList.toggle("fa-xmark"); 
+    }
+</script>
+{% endblock %}

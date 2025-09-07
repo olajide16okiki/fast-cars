@@ -1,0 +1,118 @@
+{% block content %}
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #fff;
+        color: #111;
+        margin: 0;
+        padding: 0;
+    }
+
+    .how-it-works-container {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 0 20px;
+        animation: fadeIn 1s ease;
+        position: relative;
+    }
+
+    .back-link {
+        position: absolute;
+        top: -30px;
+        left: 0;
+        display: inline-flex;
+        align-items: center;
+        color: #111;
+        text-decoration: none;
+        font-weight: bold;
+        margin-bottom: 20px;
+        transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+        color: #444;
+    }
+
+    .back-link::before {
+        content: '←';
+        margin-right: 8px;
+        font-size: 1.2rem;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        animation: slideDown 1s ease;
+    }
+
+    .step {
+        background-color: #f9f9f9;
+        margin-bottom: 20px;
+        padding: 20px;
+        border-left: 6px solid #111;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        animation: fadeInUp 1s ease;
+    }
+
+    .step h3 {
+        margin: 0 0 10px;
+        font-size: 1.4rem;
+        color: #111;
+    }
+
+    .step p {
+        margin: 0;
+        color: #444;
+    }
+
+    @keyframes slideDown {
+        from { transform: translateY(-20px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+</style>
+
+<div class="how-it-works-container">
+    <a href="{% url 'guest_home' %}" class="back-link">Back</a>
+
+    <h2>How It Works</h2>
+
+    <div class="step">
+        <h3>Step 1: Register</h3>
+        <p>Create an account to get started.</p>
+    </div>
+
+    <div class="step">
+        <h3>Step 2: Login</h3>
+        <p>Access your dashboard and explore our cars.</p>
+    </div>
+
+    <div class="step">
+        <h3>Step 3: Browse & Select</h3>
+        <p>Scroll through our fleet and pick the car that fits your vibe.</p>
+    </div>
+
+    <div class="step">
+        <h3>Step 4: Book & Pay</h3>
+        <p>Reserve your car online and make payment securely.</p>
+    </div>
+
+    <div class="step">
+        <h3>Step 5: Ride Out</h3>
+        <p>Pick up your car and enjoy the ride like a boss!</p>
+    </div>
+</div>
+
+{% endblock %}
